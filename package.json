@@ -1,0 +1,25 @@
+{
+  "name": "ngc-zoology",
+  "private": true,
+  "description": "Website and academic portal of the Department of Zoology, Narsingdi Government College",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "check": "turbo run lint typecheck test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@ngc/config": "workspace:*",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
+    "typescript": "~6.0.3"
+  }
+}

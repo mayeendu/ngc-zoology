@@ -1,0 +1,55 @@
+{
+  "Site": {
+    "department": "Department of Zoology",
+    "college": "Narsingdi Government College",
+    "skipToContent": "Skip to content"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "people": "People",
+    "academics": "Academics",
+    "notices": "Notices",
+    "resources": "Resources",
+    "contact": "Contact",
+    "search": "Search",
+    "signIn": "Sign in",
+    "openMenu": "Open menu"
+  },
+  "Language": {
+    "label": "Language",
+    "switchTo": "বাংলা",
+    "switchToLabel": "Switch to Bangla"
+  },
+  "Theme": {
+    "label": "Colour theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Follow device"
+  },
+  "Home": {
+    "metaTitle": "Department of Zoology, Narsingdi Government College",
+    "metaDescription": "Official website and academic portal of the Department of Zoology, Narsingdi Government College.",
+    "heroTitle": "From the microscope to the field",
+    "heroBody": "Explore animal life, from the structures we study in the laboratory to the wildlife we observe across Bangladesh.",
+    "exploreAcademics": "Explore Academics",
+    "viewNotices": "View Notices",
+    "foundationNote": "This site is being built. Content will appear here once the department has verified it."
+  },
+  "Styleguide": {
+    "title": "Style guide",
+    "intro": "Design tokens and components for NGC Zoology. Admin-only once sign-in is ready.",
+    "colours": "Colours",
+    "type": "Type scale",
+    "buttons": "Buttons"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you were looking for doesn't exist or has moved.",
+    "home": "Go to the homepage"
+  },
+  "Footer": {
+    "rights": "© {year} Department of Zoology, Narsingdi Government College"
+  }
+}

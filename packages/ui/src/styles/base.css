@@ -1,0 +1,101 @@
+/* Base element styles: type scale (spec section 03), focus ring, reduced motion. */
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem; /* 16px mobile */
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: 1.875rem; /* 30px */
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem; /* 24px */
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.1875rem; /* 19px */
+    line-height: 1.3;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 1.0625rem; /* 17px */
+      line-height: 1.65;
+    }
+    h1 {
+      font-size: 2.5rem; /* 40px */
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 1.875rem; /* 30px */
+    }
+    h3 {
+      font-size: 1.375rem; /* 22px */
+    }
+  }
+
+  /* Bangla: slightly larger text and taller lines so conjuncts and vowel signs never clip. */
+  :lang(bn) body,
+  body:lang(bn) {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  @media (min-width: 1024px) {
+    :lang(bn) body,
+    body:lang(bn) {
+      font-size: 1.125rem;
+    }
+  }
+  :lang(bn) h1,
+  :lang(bn) h2,
+  :lang(bn) h3 {
+    line-height: 1.4;
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+  }
+
+  img {
+    filter: brightness(var(--image-brightness));
+  }
+
+  /* Visible amber focus ring everywhere (WCAG 2.2 AA). */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

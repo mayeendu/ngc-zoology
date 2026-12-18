@@ -1,0 +1,40 @@
+/*
+ * Maps the design tokens onto Tailwind v4 theme variables, so utilities such as
+ * `bg-background`, `text-primary`, `rounded-card` and `font-display` are available.
+ * Font variables (--font-*-family) are set by the web app with next/font.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-heading: var(--heading);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-soft: var(--soft);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-link: var(--link);
+  --color-border: var(--border);
+  --color-focus-ring: var(--focus-ring);
+  --color-hero-panel: var(--hero-panel);
+  --color-hero-panel-foreground: var(--hero-panel-foreground);
+
+  --radius-control: var(--control-radius);
+  --radius-card: var(--card-radius);
+  --shadow-raised: var(--raised-shadow);
+
+  --font-display: var(--font-display-family), Georgia, serif;
+  --font-sans: var(--font-sans-family), system-ui, sans-serif;
+
+  /* Breakpoints to test at: 360, 390, 768, 1024, 1440, 1920 */
+  --breakpoint-sm: 390px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+  --breakpoint-2xl: 1920px;
+}

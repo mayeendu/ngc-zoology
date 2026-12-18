@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "@ngc/ui/styles.css";
+
+/* Let Tailwind see the class names used in the shared UI package. */
+@source "../../../../packages/ui/src";
+
+/* next-themes puts the "dark" class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Font families. Bangla pages use Noto Sans/Serif Bengali first, with the Latin fonts
+ * as fallbacks for English words inside Bangla text.
+ */
+html {
+  --font-sans-family: var(--font-inter);
+  --font-display-family: var(--font-fraunces);
+}
+
+html:lang(bn) {
+  --font-sans-family: var(--font-noto-sans-bengali), var(--font-inter);
+  --font-display-family: var(--font-noto-serif-bengali), var(--font-fraunces);
+}

@@ -1,0 +1,76 @@
+/*
+ * NGC Zoology design tokens (spec section 03).
+ * Raw palette first, then semantic tokens that components use.
+ * Every text/background pair meets WCAG AA (4.5:1 body text, 3:1 large text and icons).
+ */
+
+:root {
+  /* Palette */
+  --palette-forest-900: #0e3a2d;
+  --palette-forest-700: #124737;
+  --palette-moss-500: #2f7a5c;
+  --palette-mint-100: #e4f1ea;
+  --palette-ivory: #faf8f1;
+  --palette-paper: #ffffff;
+  --palette-ink: #162c30;
+  --palette-slate: #5b6b66;
+  --palette-amber: #e4ad45;
+  --palette-clay: #b4432b;
+  --palette-night: #0f1a17;
+
+  /* Semantic: light theme (default) */
+  --background: var(--palette-ivory);
+  --surface: var(--palette-paper);
+  --foreground: var(--palette-ink);
+  --muted-foreground: var(--palette-slate);
+  --heading: var(--palette-forest-900);
+  --primary: var(--palette-forest-700);
+  --primary-foreground: var(--palette-ivory);
+  --primary-hover: var(--palette-moss-500);
+  --accent: var(--palette-amber);
+  --accent-foreground: var(--palette-ink);
+  --soft: var(--palette-mint-100);
+  --soft-foreground: var(--palette-forest-900);
+  --danger: var(--palette-clay);
+  --danger-foreground: var(--palette-paper);
+  --link: var(--palette-forest-700);
+  --border: #d9ded6;
+  --focus-ring: var(--palette-amber);
+  --hero-panel: var(--palette-forest-900);
+  --hero-panel-foreground: var(--palette-ivory);
+  --image-brightness: 1;
+
+  /* Shape and elevation */
+  --control-radius: 8px;
+  --card-radius: 16px;
+  --raised-shadow: 0 8px 24px -12px rgb(14 58 45 / 0.25);
+
+  /* Motion durations (spec: motion rules) */
+  --duration-press: 120ms;
+  --duration-overlay: 220ms;
+  --duration-reveal: 350ms;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: var(--palette-night);
+  --surface: #16241f;
+  --foreground: var(--palette-ivory);
+  --muted-foreground: #a9b8b2;
+  --heading: #e9f2ec;
+  --primary: #7cc5a0;
+  --primary-foreground: var(--palette-night);
+  --primary-hover: #9bd6b7;
+  --soft: #1d3029;
+  --soft-foreground: #d7ebe0;
+  --danger: #e07a62;
+  --danger-foreground: var(--palette-night);
+  --link: #8fd1ae;
+  --border: #2a3d36;
+  --hero-panel: #0b2a20;
+  --hero-panel-foreground: var(--palette-ivory);
+  --image-brightness: 0.88;
+
+  color-scheme: dark;
+}
