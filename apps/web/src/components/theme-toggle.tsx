@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@ngc/ui";
+import { buttonVariants } from "@ngc/ui";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -23,14 +23,14 @@ export function ThemeToggle() {
   const Icon = icons[current];
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
+      type="button"
+      className={buttonVariants({ variant: "ghost", size: "icon" })}
       onClick={() => setTheme(next)}
       aria-label={`${t("label")}: ${t(current)}`}
       title={`${t("label")}: ${t(current)}`}
     >
       <Icon aria-hidden />
-    </Button>
+    </button>
   );
 }

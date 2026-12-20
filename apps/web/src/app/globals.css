@@ -8,8 +8,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Font families. Bangla pages use Noto Sans/Serif Bengali first, with the Latin fonts
- * as fallbacks for English words inside Bangla text.
+ * Font families. The Latin fonts come first: they have no Bangla letters, so Bangla text
+ * uses Noto Bengali, and English words and digits do not download Noto's extra Latin files.
  */
 html {
   --font-sans-family: var(--font-inter);
@@ -17,6 +17,11 @@ html {
 }
 
 html:lang(bn) {
-  --font-sans-family: var(--font-noto-sans-bengali), var(--font-inter);
-  --font-display-family: var(--font-noto-serif-bengali), var(--font-fraunces);
+  --font-sans-family: var(--font-inter), var(--font-noto-sans-bengali);
+  --font-display-family: var(--font-fraunces), var(--font-noto-serif-bengali);
+}
+
+/* Keep the page still while a modal dialog, such as the mobile menu, is open. */
+html:has(dialog:modal) {
+  overflow: hidden;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buttonVariants } from "../components/button";
+import { buttonVariants } from "../components/button-variants";
 import { cn } from "./cn";
 
 describe("cn", () => {

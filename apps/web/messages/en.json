@@ -15,7 +15,10 @@
     "contact": "Contact",
     "search": "Search",
     "signIn": "Sign in",
-    "openMenu": "Open menu"
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "breadcrumbs": "Breadcrumbs"
   },
   "Language": {
     "label": "Language",
@@ -39,10 +42,15 @@
   },
   "Styleguide": {
     "title": "Style guide",
-    "intro": "Design tokens and components for NGC Zoology. Admin-only once sign-in is ready.",
+    "intro": "Design tokens and components for NGC Zoology. Only admins can see this page on the live site.",
     "colours": "Colours",
     "type": "Type scale",
-    "buttons": "Buttons"
+    "buttons": "Buttons",
+    "forms": "Forms",
+    "badges": "Badges",
+    "feedback": "Messages and dialogs",
+    "data": "Data",
+    "loading": "Loading"
   },
   "NotFound": {
     "title": "Page not found",
@@ -101,5 +109,9 @@
     "pendingNote": "The office is checking your application. Class materials open once it's approved.",
     "signOut": "Sign out",
     "unavailable": "We couldn't load your account. Please try again in a moment."
+  },
+  "Toast": {
+    "region": "Notifications",
+    "close": "Close message"
   }
 }
