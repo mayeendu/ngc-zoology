@@ -10,7 +10,7 @@ Website and academic portal of the Department of Zoology, Narsingdi Government C
 | Folder               | What it is                                                                                     |
 | -------------------- | ---------------------------------------------------------------------------------------------- |
 | `apps/web`           | Next.js (App Router) website and portal: Tailwind CSS, next-intl (Bangla/English), next-themes |
-| `apps/api`           | Express API: Zod validation, MongoDB, typed errors, `/api/v1/health`                           |
+| `apps/api`           | Express API: Better Auth sign-in, roles, audit log, MongoDB, Zod validation, typed errors      |
 | `packages/ui`        | Design tokens (colours, type, spacing, motion) and shared components                           |
 | `packages/contracts` | Shared Zod schemas and types: roles, content status, API error format, pagination              |
 | `packages/config`    | Shared TypeScript, ESLint and Prettier configuration                                           |
@@ -21,7 +21,7 @@ Website and academic portal of the Department of Zoology, Narsingdi Government C
 - Node.js 24 or newer
 - pnpm 12 (`npm install -g pnpm`)
 
-MongoDB is optional for now. Without `MONGODB_URI`, the API runs and its health check reports the database as `not_configured`.
+MongoDB is optional for the public pages. Without `MONGODB_URI`, the API runs but sign-in is unavailable.
 
 ## Getting started
 
@@ -35,6 +35,23 @@ pnpm dev
 - Website: http://localhost:3000 (redirects to `/bn` or `/en` based on your browser language)
 - Style guide: http://localhost:3000/en/styleguide
 - API health: http://localhost:4000/api/v1/health
+
+## Sign-in on your computer
+
+1. In a separate terminal, start a local database. The first run downloads MongoDB; data stays in `apps/api/.data`.
+
+   ```powershell
+   pnpm --filter @ngc/api dev:db
+   ```
+
+2. In `apps/api/.env`, set `MONGODB_URI=mongodb://127.0.0.1:27018/?replicaSet=rs0` and an `AUTH_SECRET` (the file shows how to generate one), then restart `pnpm dev`.
+3. Create the first admin. The command prints a one-time link for choosing the password. It refuses once an admin exists.
+
+   ```powershell
+   pnpm --filter @ngc/api create-admin --email you@example.com --name "Your Name"
+   ```
+
+No email provider is connected yet: in development, emails such as password resets appear in the API log, and in production they fail with an error.
 
 ## Commands
 
@@ -50,6 +67,8 @@ Run one package with a filter, for example `pnpm --filter @ngc/api test`.
 
 ## Conventions
 
+- **Sign-in:** the browser calls `/api/v1/*` on the website, which forwards to the API (`API_URL`, read when the website is built), so the session cookie belongs to the website. Protect routes with `requireAuth(auth)` and `requireRole(...)`; visitors can never set their own `role` or `status`.
+- **Database indexes:** add each collection to `apps/api/src/db/collections.ts` together with the feature that uses it.
 - **API responses:** success is `{ data }` (lists add `meta: { nextCursor, limit }`); errors are `{ error: { code, message, issues?, requestId } }`. Codes and HTTP statuses are defined in `packages/contracts`.
 - **Caching:** API responses are `no-store` unless a route opts in with `publicCache()`.
 - **Languages:** every public page lives under `/bn/…` and `/en/…`. Interface text is in `apps/web/messages/{bn,en}.json`, and a test checks that both files have the same keys.
@@ -58,4 +77,4 @@ Run one package with a filter, for example `pnpm --filter @ngc/api test`.
 
 ## Status
 
-Phase 1 (foundation) is in progress. Done so far: monorepo, shared config, design tokens, API skeleton with health check, bilingual web shell, style guide page and CI. Still to do in Phase 1: authentication (Better Auth), database collections and indexes, the full component library, and Lighthouse and accessibility checks in CI.
+Phase 1 (foundation) is in progress. Done so far: monorepo, shared config, design tokens, API skeleton with health check, bilingual web shell, style guide page, CI, sign-in with roles and approval status, password reset, first-admin command and audit log. Still to do in Phase 1: the mobile menu, the full component library, and Lighthouse and accessibility checks in CI.

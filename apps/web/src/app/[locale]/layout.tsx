@@ -28,10 +28,6 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
     metadataBase: new URL(siteUrl),
     title: { default: t("metaTitle"), template: `%s · ${t("metaTitle")}` },
     description: t("metaDescription"),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { bn: "/bn", en: "/en", "x-default": "/bn" },
-    },
   };
 }
 

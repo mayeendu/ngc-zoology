@@ -31,13 +31,13 @@ export async function SiteHeader() {
           <span className="text-xs text-muted-foreground sm:text-sm">{t("Site.college")}</span>
         </Link>
 
-        <nav aria-label={t("Nav.label")} className="hidden lg:block">
+        <nav aria-label={t("Nav.label")} className="hidden min-[1240px]:block">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
               <li key={item.key}>
                 <Link
                   href={item.href}
-                  className="rounded-control px-3 py-2 text-sm font-medium text-foreground no-underline hover:bg-soft"
+                  className="whitespace-nowrap rounded-control px-2 py-2 text-sm font-medium text-foreground no-underline hover:bg-soft"
                 >
                   {t(`Nav.${item.key}`)}
                 </Link>
@@ -52,6 +52,11 @@ export async function SiteHeader() {
           </Button>
           <LocaleSwitcher />
           <ThemeToggle />
+          <Button asChild className="hidden md:inline-flex">
+            <Link href="/sign-in" className="no-underline">
+              {t("Nav.signIn")}
+            </Link>
+          </Button>
         </div>
       </div>
     </header>

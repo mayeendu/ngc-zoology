@@ -11,6 +11,7 @@ export const ErrorCode = z.enum([
   "CONFLICT",
   "RATE_LIMITED",
   "INTERNAL",
+  "UNAVAILABLE",
 ]);
 export type ErrorCode = z.infer<typeof ErrorCode>;
 
@@ -24,6 +25,7 @@ export const errorStatus: Record<ErrorCode, number> = {
   CONFLICT: 409,
   RATE_LIMITED: 429,
   INTERNAL: 500,
+  UNAVAILABLE: 503,
 };
 
 export const FieldIssue = z.object({
