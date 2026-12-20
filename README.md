@@ -81,7 +81,7 @@ pnpm test:e2e
 pnpm test:speed
 ```
 
-- **`test:e2e`** checks each page with axe (WCAG 2.2 AA) in both languages, light and dark, on phone and desktop sizes. It also fails if a home page loads more than 150 KB of JavaScript. Add new pages to `apps/web/e2e/accessibility.spec.ts`.
+- **`test:e2e`** checks each page with axe (WCAG 2.2 AA) in both languages, light and dark, on phone and desktop sizes. It also fails if a home page loads more than 150 KB of JavaScript, or if a page moves while its fonts load. Add new pages to `apps/web/e2e/accessibility.spec.ts`.
 - **`test:speed`** runs Lighthouse. The performance score only warns, because it changes with how busy the computer is; the other limits fail the check. Reports are saved in `apps/web/.lighthouseci/reports`.
 - **JavaScript size:** React and Next.js use about 132 KB of the 150 KB. In client components on public pages, use `buttonVariants` instead of `Button`, and load larger features only when they are opened.
 

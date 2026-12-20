@@ -73,6 +73,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm test:speed
 
+      - name: Show missed speed limits
+        if: ${{ !cancelled() }}
+        run: node apps/web/scripts/report-speed-failures.mjs
+
       - name: Save reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7

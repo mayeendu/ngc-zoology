@@ -15,17 +15,20 @@ export const fraunces = Fraunces({
 });
 
 // Bangla fonts are not preloaded, so English pages never download them.
+// "optional" stops the page moving while it loads: no stand-in font can match the size of every
+// device's own Bangla font. If a font is late, that visit uses the device's font and the next
+// visit uses this one from the browser's cache.
 export const notoSansBengali = Noto_Sans_Bengali({
   subsets: ["bengali"],
   variable: "--font-noto-sans-bengali",
-  display: "swap",
+  display: "optional",
   preload: false,
 });
 
 export const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ["bengali"],
   variable: "--font-noto-serif-bengali",
-  display: "swap",
+  display: "optional",
   preload: false,
 });
 
