@@ -33,7 +33,7 @@ pnpm dev
 ```
 
 - Website: http://localhost:3000 (redirects to `/bn` or `/en` based on your browser language)
-- Style guide: http://localhost:3000/en/styleguide
+- Style guide: http://localhost:3000/en/styleguide (admins only on the live site)
 - API health: http://localhost:4000/api/v1/health
 
 ## Sign-in on your computer
@@ -65,6 +65,26 @@ No email provider is connected yet: in development, emails such as password rese
 
 Run one package with a filter, for example `pnpm --filter @ngc/api test`.
 
+## Accessibility and speed checks
+
+CI runs these on every pull request. They test the production build in your installed Chrome, on port 3100. To run them yourself:
+
+```powershell
+$env:NEXT_PUBLIC_SITE_URL = "http://localhost:3100"; pnpm build
+```
+
+```powershell
+pnpm test:e2e
+```
+
+```powershell
+pnpm test:speed
+```
+
+- **`test:e2e`** checks each page with axe (WCAG 2.2 AA) in both languages, light and dark, on phone and desktop sizes. It also fails if a home page loads more than 150 KB of JavaScript. Add new pages to `apps/web/e2e/accessibility.spec.ts`.
+- **`test:speed`** runs Lighthouse. The performance score only warns, because it changes with how busy the computer is; the other limits fail the check. Reports are saved in `apps/web/.lighthouseci/reports`.
+- **JavaScript size:** React and Next.js use about 132 KB of the 150 KB. In client components on public pages, use `buttonVariants` instead of `Button`, and load larger features only when they are opened.
+
 ## Conventions
 
 - **Sign-in:** the browser calls `/api/v1/*` on the website, which forwards to the API (`API_URL`, read when the website is built), so the session cookie belongs to the website. Protect routes with `requireAuth(auth)` and `requireRole(...)`; visitors can never set their own `role` or `status`.
@@ -77,4 +97,4 @@ Run one package with a filter, for example `pnpm --filter @ngc/api test`.
 
 ## Status
 
-Phase 1 (foundation) is in progress. Done so far: monorepo, shared config, design tokens, API skeleton with health check, bilingual web shell, style guide page, CI, sign-in with roles and approval status, password reset, first-admin command and audit log. Still to do in Phase 1: the mobile menu, the full component library, and Lighthouse and accessibility checks in CI.
+Phase 1 (foundation) is in progress. Done so far: monorepo, shared config, design tokens, API skeleton with health check, bilingual web shell, style guide page, CI, sign-in with roles and approval status, password reset, first-admin command, audit log, mobile menu and the shared components. Accessibility and speed checks run in CI. Content cards, the routine grid and the portal navigation are built with their pages.

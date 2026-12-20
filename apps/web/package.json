@@ -10,7 +10,9 @@
     "start": "next start --port 3000",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:speed": "lhci autorun"
   },
   "dependencies": {
     "@ngc/contracts": "workspace:*",
@@ -24,7 +26,10 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
     "@ngc/config": "workspace:*",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24",
     "@types/react": "^19.3.4",

@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: "./src/i18n/request.ts",
+  experimental: {
+    // Compiles messages during the build, so browsers do not download the message parser.
+    messages: { path: "./messages", format: "json", locales: "infer", precompile: true },
+  },
+});
 
 // The browser only talks to this site, which forwards API calls. The session cookie therefore
 // belongs to the site's own domain. Read at build time.
@@ -12,6 +18,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Workspace packages ship TypeScript source.
   transpilePackages: ["@ngc/ui", "@ngc/contracts"],
+  experimental: {
+    // Pages load only the shared components they use.
+    optimizePackageImports: ["@ngc/ui"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

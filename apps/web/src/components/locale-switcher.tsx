@@ -17,8 +17,8 @@ export function LocaleSwitcher() {
       locale={other}
       hrefLang={other}
       lang={other}
-      aria-label={t("switchToLabel")}
-      className={buttonVariants({ variant: "ghost", size: "md", className: "px-2 sm:px-4" })}
+      title={t("switchToLabel")}
+      className={buttonVariants({ variant: "ghost", size: "compact" })}
     >
       {t("switchTo")}
     </Link>

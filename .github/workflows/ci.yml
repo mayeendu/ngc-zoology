@@ -40,3 +40,48 @@ jobs:
         run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+
+  quality:
+    name: Accessibility and speed
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # The checks serve the site on this address, so canonical links must match it.
+      NEXT_PUBLIC_SITE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the website
+        run: pnpm build --filter=@ngc/web
+
+      # Both use the Chrome that is already installed on GitHub's machines.
+      - name: Accessibility and JavaScript size
+        run: pnpm test:e2e
+
+      - name: Speed (Lighthouse)
+        if: ${{ !cancelled() }}
+        run: pnpm test:speed
+
+      - name: Save reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-reports
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+            apps/web/.lighthouseci/reports
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 14

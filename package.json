@@ -14,7 +14,9 @@
     "test": "turbo run test",
     "check": "turbo run lint typecheck test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "pnpm --filter @ngc/web test:e2e",
+    "test:speed": "pnpm --filter @ngc/web test:speed"
   },
   "devDependencies": {
     "@ngc/config": "workspace:*",
