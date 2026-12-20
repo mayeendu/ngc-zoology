@@ -9,6 +9,7 @@ function makeApp(health: Partial<HealthDeps> = {}) {
   return createApp({
     logger: pino({ level: "silent" }),
     webOrigin: "http://localhost:3000",
+    auth: null,
     health: { version: "test", pingDatabase: null, pingStorage: null, ...health },
   });
 }
@@ -97,5 +98,13 @@ describe("errors and headers", () => {
 
     expect(res.headers["access-control-allow-origin"]).toBe("http://localhost:3000");
     expect(res.headers["access-control-allow-credentials"]).toBe("true");
+  });
+});
+
+describe("without a database", () => {
+  it.each(["/api/v1/me", "/api/v1/auth/get-session"])("answers 503 on %s", async (path) => {
+    const res = await request(makeApp()).get(path);
+    expect(res.status).toBe(503);
+    expect(ApiError.parse(res.body).error.code).toBe("UNAVAILABLE");
   });
 });

@@ -17,3 +17,16 @@ describe("loadEnv", () => {
     expect(() => loadEnv({ PORT: "abc" })).toThrow(/PORT/);
   });
 });
+
+describe("sign-in settings", () => {
+  it("requires a long AUTH_SECRET once a database is set", () => {
+    const MONGODB_URI = "mongodb://localhost";
+    expect(() => loadEnv({ MONGODB_URI })).toThrow(/AUTH_SECRET/);
+    expect(() => loadEnv({ MONGODB_URI, AUTH_SECRET: "short" })).toThrow(/AUTH_SECRET/);
+    expect(loadEnv({ MONGODB_URI, AUTH_SECRET: "x".repeat(32) }).AUTH_SECRET).toBeDefined();
+  });
+
+  it("rejects half-configured Google sign-in", () => {
+    expect(() => loadEnv({ GOOGLE_CLIENT_ID: "id" })).toThrow(/GOOGLE_CLIENT_ID/);
+  });
+});

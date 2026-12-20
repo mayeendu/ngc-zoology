@@ -51,5 +51,55 @@
   },
   "Footer": {
     "rights": "© {year} Department of Zoology, Narsingdi Government College"
+  },
+  "Auth": {
+    "signInTitle": "Sign in",
+    "signInIntro": "For students, teachers and admins of the department.",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "passwordHint": "At least {min} characters.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": "Sign in",
+    "forgotLink": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotIntro": "Enter your email and we'll send you a link to set a new password.",
+    "sendLink": "Send link",
+    "linkSent": "If an account uses this email, a link is on its way. It works for 1 hour.",
+    "backToSignIn": "Back to sign in",
+    "resetTitle": "Set a new password",
+    "savePassword": "Save password",
+    "passwordSaved": "Your new password is saved. You can sign in now.",
+    "errors": {
+      "invalidCredentials": "The email or password is incorrect.",
+      "emailNotVerified": "Confirm your email first. We've sent you a new link.",
+      "deactivated": "This account has been deactivated. Contact the department office.",
+      "tooMany": "Too many attempts. Wait a minute and try again.",
+      "badLink": "This link is invalid or has expired. Request a new one.",
+      "passwordLength": "Use between {min} and {max} characters.",
+      "unavailable": "Sign-in isn't available right now. Please try again later."
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}",
+    "email": "Email",
+    "role": "Role",
+    "status": "Account status",
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher",
+      "admin": "Admin"
+    },
+    "statuses": {
+      "pending": "Waiting for approval",
+      "active": "Active",
+      "rejected": "Not approved",
+      "deactivated": "Deactivated"
+    },
+    "pendingNote": "The office is checking your application. Class materials open once it's approved.",
+    "signOut": "Sign out",
+    "unavailable": "We couldn't load your account. Please try again in a moment."
   }
 }
