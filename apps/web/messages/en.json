@@ -34,11 +34,68 @@
   "Home": {
     "metaTitle": "Department of Zoology, Narsingdi Government College",
     "metaDescription": "Official website and academic portal of the Department of Zoology, Narsingdi Government College.",
-    "heroTitle": "From the microscope to the field",
-    "heroBody": "Explore animal life, from the structures we study in the laboratory to the wildlife we observe across Bangladesh.",
-    "exploreAcademics": "Explore Academics",
-    "viewNotices": "View Notices",
-    "foundationNote": "This site is being built. Content will appear here once the department has verified it."
+    "heroTitle": "Explore Life.\nDiscover Nature.\nShape the Future.",
+    "heroBody": "Empowering the next generation of zoologists through scientific discovery, hands-on learning, innovative research, and biodiversity conservation.",
+    "heroTagline": "Where Curiosity Meets Conservation.",
+    "exploreDepartment": "Explore Department",
+    "discoverAcademics": "Discover Our Academics",
+    "heroImageAlt": "Photo collage of animals: a tiger, kingfisher, tree frog, green sea turtle, spotted owlet, butterfly, spider, rhesus macaque, gharial and oriental magpie-robin.",
+    "quickLinksLabel": "Quick links",
+    "quick": {
+      "routine": {
+        "title": "Class routine",
+        "body": "Class times, teachers and rooms"
+      },
+      "syllabus": {
+        "title": "Syllabus",
+        "body": "Courses for each year"
+      },
+      "guides": {
+        "title": "Practical guides",
+        "body": "Laboratory and field methods"
+      },
+      "calendar": {
+        "title": "Academic calendar",
+        "body": "Exams, holidays and events"
+      }
+    },
+    "scaleTitle": "A single cell, a river dolphin and the life between",
+    "scaleBody": "Zoology covers animal life at every size. These five live in the ponds, gardens and rivers of Bangladesh.",
+    "species": {
+      "paramecium": {
+        "name": "Paramecium",
+        "size": "0.25 mm"
+      },
+      "mormon": {
+        "name": "Common Mormon",
+        "size": "9 cm"
+      },
+      "magpie-robin": {
+        "name": "Oriental magpie-robin",
+        "size": "20 cm"
+      },
+      "hilsa": {
+        "name": "Hilsa",
+        "size": "40 cm"
+      },
+      "river-dolphin": {
+        "name": "Ganges river dolphin",
+        "size": "2.5 m"
+      }
+    },
+    "noticesTitle": "Latest notices",
+    "noticesEmptyTitle": "No notices yet",
+    "noticesEmptyBody": "The department's first notices will appear here once they are published.",
+    "exploreTitle": "Explore the department",
+    "explore": {
+      "about": "Our history, laboratories and museum",
+      "people": "Teachers, staff and student achievements",
+      "academics": "Programmes, courses, routine and calendar",
+      "resources": "Syllabuses, practical guides and lecture sheets"
+    },
+    "materialsTitle": "Looking for your class materials?",
+    "materialsBody": "Sign in to see the routine, notices and files for your year.",
+    "studentSignIn": "Student sign in"
   },
   "Styleguide": {
     "title": "Style guide",
@@ -113,5 +170,23 @@
   "Toast": {
     "region": "Notifications",
     "close": "Close message"
+  },
+  "PhotoCredits": {
+    "title": "Photo credits",
+    "intro": "Thank you to the photographers who share their work. We cropped these photos from Wikimedia Commons for the collage on our home page. The collage is shared under <license></license>.",
+    "photographer": "Photographer",
+    "license": "License",
+    "animals": {
+      "tiger": "Tiger",
+      "kingfisher": "Common kingfisher",
+      "magpie-robin": "Oriental magpie-robin",
+      "owlet": "Spotted owlet",
+      "frog": "Bengal tree frog",
+      "gharial": "Gharial",
+      "turtle": "Green sea turtle",
+      "macaque": "Rhesus macaque",
+      "butterfly": "Common Mormon",
+      "spider": "Giant wood spider"
+    }
   }
 }

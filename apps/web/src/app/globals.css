@@ -7,6 +7,9 @@
 /* next-themes puts the "dark" class on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* From this width the full navigation and the side-by-side banner fit. */
+@custom-variant wide (@media (min-width: 1240px));
+
 /*
  * Font families. The Latin fonts come first: they have no Bangla letters, so Bangla text
  * uses Noto Bengali, and English words and digits do not download Noto's extra Latin files.
@@ -24,4 +27,25 @@ html:lang(bn) {
 /* Keep the page still while a modal dialog, such as the mobile menu, is open. */
 html:has(dialog:modal) {
   overflow: hidden;
+}
+
+/* The home page picture settles into place once, like a lens finding focus. */
+.hero-image {
+  transform-origin: 68% 55%;
+  animation: hero-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* Fine-line fish scales, fading towards the text. */
+.scale-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23faf8f1' stroke-opacity='.2'%3E%3Cpath d='M0 0a28 28 0 0 0 56 0M-28 28a28 28 0 0 0 56 0a28 28 0 0 0 56 0'/%3E%3C/svg%3E");
+  mask-image: linear-gradient(to left, #000, transparent 60%);
 }

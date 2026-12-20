@@ -17,6 +17,10 @@ export const buttonVariants = cva(
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
         secondary: "border border-border bg-surface text-foreground hover:bg-soft",
         ghost: "text-foreground hover:bg-soft",
+        accent: "bg-accent text-accent-foreground hover:bg-accent/90",
+        /** Outline button for dark panels and pictures. */
+        onDark:
+          "border border-hero-panel-foreground/60 text-hero-panel-foreground hover:bg-white/10",
         destructive: "bg-danger text-danger-foreground hover:opacity-90",
       },
       size: {

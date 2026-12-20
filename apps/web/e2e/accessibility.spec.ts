@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const paths = [
   "",
+  "/photo-credits",
   "/sign-in",
   "/forgot-password",
   "/reset-password",

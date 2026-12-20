@@ -101,7 +101,9 @@ Tracking:
 | Status | Item | Source | Notes |
 |--------|------|--------|-------|
 | ☐ | Hero photo (wide, from a field visit) | Photo shoot or archive | Needs a caption and photographer credit |
+| ☐ | Homepage banner animals: names and scientific names checked | Zoology teacher | Listed on the Photo credits page. Photos are from Wikimedia Commons; keep their credits |
 | ☐ | "Department in numbers": 4 figures, each verified | Office | e.g. teachers, programmes, field visits per year, specimens. Hidden until verified |
+| ☐ | Homepage animal strip: names, scientific names and typical sizes checked | Zoology teacher | Paramecium 0.25 mm, Common Mormon 9 cm (wingspan), Oriental magpie-robin 20 cm, Hilsa 40 cm, Ganges river dolphin 2.5 m |
 | ☐ | 4 teachers to feature | Department head | |
 | ☐ | First notices to publish (at least 4, 1 pinned) | Notices owner | |
 | ☐ | Quick links: routine, syllabus, practical guides, calendar | Office | |
