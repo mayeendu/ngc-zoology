@@ -1,5 +1,9 @@
 import { z } from "zod";
 import { ContentStatus, Locale } from "./enums";
+import { CursorQuery } from "./pagination";
+
+/** Unicode writes some Bangla letters in two ways. NFC makes searches match both. */
+export const contentText = (max: number) => z.string().trim().min(1).max(max).normalize("NFC");
 
 /**
  * Fields every content record stores (spec section 11):
@@ -28,3 +32,16 @@ export const contentTransitions: Record<ContentStatus, readonly ContentStatus[]>
 export function canTransition(from: ContentStatus, to: ContentStatus): boolean {
   return contentTransitions[from].includes(to);
 }
+
+/** `updatedAt` is the version being changed, so two admins cannot overwrite each other. */
+export const ContentStatusChange = z.object({
+  to: z.enum(["draft", "in_review", "published", "archived"]),
+  updatedAt: z.iso.datetime(),
+});
+export type ContentStatusChange = z.infer<typeof ContentStatusChange>;
+
+/** The list admins see for each kind of content. */
+export const ManagedContentQuery = CursorQuery.extend({
+  status: ContentStatusChange.shape.to.optional(),
+});
+export type ManagedContentQuery = z.infer<typeof ManagedContentQuery>;

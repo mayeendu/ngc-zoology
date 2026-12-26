@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
-import { NavLinks } from "./nav-links";
+import { NavList } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
 
 const iconButton = buttonVariants({ variant: "ghost", size: "icon" });
@@ -28,7 +28,7 @@ export function MobileMenu() {
   }, []);
 
   return (
-    <div className="min-[1240px]:hidden">
+    <div className="wide:hidden">
       <button
         type="button"
         className={iconButton}
@@ -45,11 +45,11 @@ export function MobileMenu() {
         aria-label={t("Nav.menu")}
         // The content fills the dialog, so a click on the dialog itself is on the backdrop.
         onClick={(event) => event.target === event.currentTarget && close()}
-        className="fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-[min(20rem,calc(100vw-3rem))] max-w-none overflow-y-auto overscroll-contain bg-background text-foreground transition-transform duration-[var(--duration-overlay)] backdrop:bg-black/50 starting:open:translate-x-full"
+        className="fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-[min(22rem,calc(100vw-3rem))] max-w-none overflow-y-auto overscroll-contain bg-background text-foreground transition-transform duration-[var(--duration-overlay)] backdrop:bg-black/50 starting:open:translate-x-full"
       >
         <div className="flex min-h-full flex-col gap-4 p-4">
           <div className="flex items-center justify-between">
-            <p className="pl-3 font-display text-lg font-semibold text-heading">{t("Nav.menu")}</p>
+            <p className="pl-3 font-display text-xl text-heading">{t("Nav.menu")}</p>
             <button
               type="button"
               className={iconButton}
@@ -62,11 +62,7 @@ export function MobileMenu() {
           </div>
 
           <nav aria-label={t("Nav.label")}>
-            <NavLinks
-              className="space-y-1"
-              linkClassName="flex min-h-12 items-center px-3 text-base"
-              onNavigate={close}
-            />
+            <NavList onNavigate={close} />
           </nav>
 
           <div className="mt-auto space-y-4 border-t border-border pt-4 md:hidden">

@@ -13,7 +13,7 @@ describe("cn", () => {
 });
 
 describe("buttonVariants", () => {
-  it("meets the 44px touch target at the default size", () => {
-    expect(buttonVariants()).toContain("min-h-11");
+  it("is 48px tall at the default size", () => {
+    expect(buttonVariants()).toContain("min-h-12");
   });
 });

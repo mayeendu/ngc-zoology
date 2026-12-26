@@ -1,10 +1,15 @@
-import { buttonVariants, EmptyState } from "@ngc/ui";
+import { EventSummary, NoticeSummary, TeacherSummary } from "@ngc/contracts";
+import { Alert, buttonVariants, EmptyState } from "@ngc/ui";
 import { BookOpenText, CalendarDays, Clock, Megaphone, Microscope } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { EventList } from "@/components/events/event-list";
 import { Hero } from "@/components/home/hero";
 import { SpeciesStrip } from "@/components/home/species-strip";
+import { NoticeList } from "@/components/notices/notice-list";
+import { TeacherList } from "@/components/people/teacher-list";
 import { Link } from "@/i18n/navigation";
+import { loadPublic } from "@/lib/api";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -17,8 +22,9 @@ const quickLinks = [
 
 const sections = [
   { id: "about", href: "/about" },
-  { id: "people", href: "/people" },
+  { id: "people", href: "/teachers" },
   { id: "academics", href: "/academics" },
+  { id: "events", href: "/events" },
   { id: "resources", href: "/resources" },
 ] as const;
 
@@ -37,6 +43,13 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("Home");
   const nav = await getTranslations("Nav");
+  const tn = await getTranslations("Notices");
+  // The page stays pre-built. New content appears here about a minute after publishing.
+  const [notices, events, teachers] = await Promise.all([
+    loadPublic("/notices?limit=4", NoticeSummary.array(), 60),
+    loadPublic("/events?limit=3", EventSummary.array(), 60),
+    loadPublic("/teachers?featured=true", TeacherSummary.array(), 60),
+  ]);
 
   return (
     <>
@@ -79,11 +92,20 @@ export default async function HomePage({ params }: Props) {
           <section aria-labelledby="notices-title" className="lg:col-span-5">
             <h2 id="notices-title">{t("noticesTitle")}</h2>
             <div className="mt-6">
-              <EmptyState
-                icon={<Megaphone />}
-                title={t("noticesEmptyTitle")}
-                description={t("noticesEmptyBody")}
-              />
+              {!notices.ok ? (
+                <Alert title={tn("unavailableTitle")}>{tn("unavailableBody")}</Alert>
+              ) : notices.data.length === 0 ? (
+                <EmptyState
+                  icon={<Megaphone />}
+                  title={t("noticesEmptyTitle")}
+                  description={t("noticesEmptyBody")}
+                />
+              ) : (
+                <NoticeList notices={notices.data} headingLevel="h3" />
+              )}
+              <Link href="/notices" className="mt-4 inline-flex min-h-11 items-center underline">
+                {t("allNotices")}
+              </Link>
             </div>
           </section>
 
@@ -106,6 +128,35 @@ export default async function HomePage({ params }: Props) {
             </ul>
           </section>
         </div>
+
+        {teachers.ok && teachers.data.length > 0 && (
+          <section aria-labelledby="people-title" className="mx-auto max-w-[1200px] px-4 md:px-6">
+            <h2 id="people-title" className="mb-6">
+              {t("peopleTitle")}
+            </h2>
+            <TeacherList teachers={teachers.data.slice(0, 4)} headingLevel="h3" />
+            <p className="mt-4 flex flex-wrap gap-x-8">
+              <Link href="/teachers" className="inline-flex min-h-11 items-center underline">
+                {t("allTeachers")}
+              </Link>
+              <Link href="/staff" className="inline-flex min-h-11 items-center underline">
+                {t("allStaff")}
+              </Link>
+            </p>
+          </section>
+        )}
+
+        {events.ok && events.data.length > 0 && (
+          <section aria-labelledby="events-title" className="mx-auto max-w-[1200px] px-4 md:px-6">
+            <h2 id="events-title" className="mb-6">
+              {t("eventsTitle")}
+            </h2>
+            <EventList events={events.data} />
+            <Link href="/events" className="mt-4 inline-flex min-h-11 items-center underline">
+              {t("allEvents")}
+            </Link>
+          </section>
+        )}
       </div>
 
       {/* Joins the footer, which has the same background. */}
@@ -119,7 +170,11 @@ export default async function HomePage({ params }: Props) {
           </div>
           <Link
             href="/sign-in"
-            className={buttonVariants({ variant: "accent", size: "lg", className: "no-underline" })}
+            className={buttonVariants({
+              variant: "onDarkPrimary",
+              size: "lg",
+              className: "no-underline",
+            })}
           >
             {t("studentSignIn")}
           </Link>

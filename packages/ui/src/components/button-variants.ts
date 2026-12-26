@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority";
  */
 export const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap font-semibold",
     "rounded-control transition-[background-color,color,transform] duration-[var(--duration-press)]",
     "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:size-4 [&_svg]:shrink-0",
@@ -15,9 +15,10 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        secondary: "border border-border bg-surface text-foreground hover:bg-soft",
+        secondary:
+          "border-2 border-primary text-link hover:bg-primary hover:text-primary-foreground",
         ghost: "text-foreground hover:bg-soft",
-        accent: "bg-accent text-accent-foreground hover:bg-accent/90",
+        onDarkPrimary: "bg-hero-panel-foreground text-hero-panel hover:bg-hero-panel-muted",
         /** Outline button for dark panels and pictures. */
         onDark:
           "border border-hero-panel-foreground/60 text-hero-panel-foreground hover:bg-white/10",
@@ -25,8 +26,8 @@ export const buttonVariants = cva(
       },
       size: {
         sm: "min-h-9 px-3 text-sm",
-        md: "min-h-11 px-4 text-sm",
-        lg: "min-h-12 px-6 text-base",
+        md: "min-h-12 px-5 text-base",
+        lg: "min-h-14 px-7 text-[1.0625rem]",
         icon: "size-11",
         /** Narrow on phones, normal from tablets up. */
         compact: "min-h-11 px-2 text-sm md:px-4",

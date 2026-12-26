@@ -23,6 +23,9 @@
   --color-focus-ring: var(--focus-ring);
   --color-hero-panel: var(--hero-panel);
   --color-hero-panel-foreground: var(--hero-panel-foreground);
+  --color-hero-panel-muted: var(--hero-panel-muted);
+  --color-research-panel: var(--research-panel);
+  --color-research-panel-foreground: var(--research-panel-foreground);
 
   --radius-control: var(--control-radius);
   --radius-card: var(--card-radius);

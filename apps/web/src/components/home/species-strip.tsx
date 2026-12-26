@@ -42,14 +42,14 @@ export async function SpeciesStrip() {
                 height={480}
                 loading="lazy"
                 decoding="async"
-                className="aspect-[5/6] w-full rounded-card object-cover group-first/plate:aspect-[8/5] md:rounded-none md:group-first/plate:aspect-[5/6] md:group-first/plate:rounded-l-card md:group-last/plate:rounded-r-card"
+                className="aspect-[5/6] w-full object-cover group-first/plate:aspect-[8/5] md:group-first/plate:aspect-[5/6]"
               />
               <figcaption className="mt-4 md:pr-4">
                 <p className="font-display text-2xl text-heading lg:text-[1.75rem]">
                   {t(`species.${id}.size`)}
                 </p>
                 <p className="mt-1 font-medium">{t(`species.${id}.name`)}</p>
-                <p lang="la" className="text-sm italic text-muted-foreground">
+                <p lang="la" className="text-muted-foreground">
                   {scientific}
                 </p>
               </figcaption>

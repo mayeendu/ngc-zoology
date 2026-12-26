@@ -1,11 +1,13 @@
 // Builds the homepage banner, a collage of the animal photos in art/photos.
 // Run "node art/render-banner.mjs" after changing this file or a photo.
+// It saves every size in advance: resizing on request made the first visitors wait for the picture.
 // Photographers and licenses are in src/components/photo-credits.ts.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import sharp from "sharp";
 
-const FOREST = "#0e3a2d";
+const FOREST = "#16382b";
 const GAP = 6;
 
 // The part of each photo to show: center x, center y and height, as parts of the photo.
@@ -29,6 +31,8 @@ const scenes = {
     height: 838,
     left: 800,
     pixels: 1.6,
+    sizes: [1600, 2560],
+    fallback: 1600,
     rows: [
       [300, { frog: 240, tiger: 334, kingfisher: 214 }],
       [239, { butterfly: 180, turtle: 304, owlet: 144, spider: 154 }],
@@ -40,6 +44,8 @@ const scenes = {
     height: 960,
     left: 0,
     pixels: 1.1,
+    sizes: [750, 1080, 1320],
+    fallback: 1080,
     rows: [
       [330, { tiger: 500, kingfisher: 334, frog: 354 }],
       [284, { turtle: 420, owlet: 214, butterfly: 254, spider: 294 }],
@@ -98,10 +104,17 @@ for (const [name, scene] of Object.entries(scenes)) {
   });
   await tab.setContent(page(scene), { waitUntil: "load" });
   await tab.evaluate(placePhotos);
-  await tab.screenshot({
-    path: fileURLToPath(new URL(`../src/assets/hero-${name}.jpg`, import.meta.url)),
-    type: "jpeg",
-    quality: 90,
-  });
+  const picture = await tab.screenshot({ type: "png" });
+  const save = (width, format, options) =>
+    sharp(picture)
+      .resize({ width })
+      [format](options)
+      .toFile(
+        fileURLToPath(new URL(`../src/assets/hero-${name}-${width}.${format}`, import.meta.url)),
+      );
+  for (const width of scene.sizes)
+    await save(width, "avif", { quality: 48, effort: 6, chromaSubsampling: "4:2:0" });
+  // For old browsers without AVIF.
+  await save(scene.fallback, "webp", { quality: 75 });
 }
 await browser.close();

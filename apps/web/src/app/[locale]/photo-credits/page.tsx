@@ -44,7 +44,7 @@ export default async function PhotoCreditsPage({ params }: Props) {
           <li key={id} className="border-t border-border py-5">
             <h2 className="text-lg">
               {t(`animals.${id}`)}{" "}
-              <i lang="la" className="text-base font-normal text-muted-foreground">
+              <i lang="la" className="text-muted-foreground">
                 {scientific}
               </i>
             </h2>

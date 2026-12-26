@@ -1,7 +1,8 @@
+import { buttonVariants } from "@ngc/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { getMe } from "@/lib/session";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -45,6 +46,21 @@ export default async function DashboardPage({ params }: Props) {
             <dt className="text-muted-foreground">{t("status")}</dt>
             <dd>{t(`statuses.${me.status}`)}</dd>
           </dl>
+          {me.role === "admin" && me.status === "active" && (
+            <nav aria-label={t("manage")} className="flex flex-wrap gap-3">
+              {(["inbox", "notices", "events", "teachers", "staff", "contact"] as const).map(
+                (section) => (
+                  <Link
+                    key={section}
+                    href={`/dashboard/admin/${section}`}
+                    className={buttonVariants({ className: "no-underline" })}
+                  >
+                    {t(`manageSections.${section}`)}
+                  </Link>
+                ),
+              )}
+            </nav>
+          )}
           <SignOutButton />
         </>
       )}

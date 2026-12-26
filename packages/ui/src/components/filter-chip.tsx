@@ -13,7 +13,7 @@ export function FilterChip({ selected, className, children, ...props }: FilterCh
       type="button"
       aria-pressed={selected}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-[var(--duration-press)]",
+        "inline-flex min-h-11 items-center gap-2 rounded-control border px-4 text-sm font-medium transition-colors duration-[var(--duration-press)]",
         selected
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-surface text-foreground hover:bg-soft",

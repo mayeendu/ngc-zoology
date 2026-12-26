@@ -37,6 +37,7 @@ const app = createApp({
   webOrigin: env.WEB_ORIGIN,
   trustProxyHops: env.TRUST_PROXY_HOPS,
   auth,
+  db: database?.db ?? null,
   health: {
     version: env.APP_VERSION,
     pingDatabase: database ? () => database.ping() : null,

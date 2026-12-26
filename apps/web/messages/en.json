@@ -7,18 +7,23 @@
   "Nav": {
     "label": "Main navigation",
     "home": "Home",
-    "about": "About",
-    "people": "People",
-    "academics": "Academics",
+    "about": "About Us",
+    "people": "Faculty Members",
+    "academics": "Academic Programs",
     "notices": "Notices",
     "resources": "Resources",
     "contact": "Contact",
-    "search": "Search",
     "signIn": "Sign in",
     "menu": "Menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "breadcrumbs": "Breadcrumbs"
+    "breadcrumbs": "Breadcrumbs",
+    "events": "Events",
+    "research": "Research",
+    "publications": "Publications",
+    "students": "Students' Corner",
+    "news": "News & Events",
+    "examNotices": "Exam notices"
   },
   "Language": {
     "label": "Language",
@@ -91,11 +96,18 @@
       "about": "Our history, laboratories and museum",
       "people": "Teachers, staff and student achievements",
       "academics": "Programmes, courses, routine and calendar",
-      "resources": "Syllabuses, practical guides and lecture sheets"
+      "resources": "Syllabuses, practical guides and lecture sheets",
+      "events": "Seminars, field visits and exhibitions"
     },
     "materialsTitle": "Looking for your class materials?",
     "materialsBody": "Sign in to see the routine, notices and files for your year.",
-    "studentSignIn": "Student sign in"
+    "studentSignIn": "Student sign in",
+    "allNotices": "See all notices",
+    "eventsTitle": "Upcoming events",
+    "allEvents": "See all events",
+    "peopleTitle": "Meet our people",
+    "allTeachers": "See all teachers",
+    "allStaff": "See all staff"
   },
   "Styleguide": {
     "title": "Style guide",
@@ -107,7 +119,10 @@
     "badges": "Badges",
     "feedback": "Messages and dialogs",
     "data": "Data",
-    "loading": "Loading"
+    "loading": "Loading",
+    "fieldLabel": "Field label",
+    "fieldLabelIntro": "Every animal photo carries this label, like a specimen in a museum.",
+    "fieldLabelAlt": "A dark swallowtail butterfly feeding on red flowers."
   },
   "NotFound": {
     "title": "Page not found",
@@ -115,7 +130,13 @@
     "home": "Go to the homepage"
   },
   "Footer": {
-    "rights": "© {year} Department of Zoology, Narsingdi Government College"
+    "rights": "© {year} Department of Zoology, Narsingdi Government College",
+    "department": "The department",
+    "students": "For students",
+    "contact": "Contact and links",
+    "write": "Write to the department",
+    "collegeSite": "College website",
+    "nationalUniversity": "National University"
   },
   "Auth": {
     "signInTitle": "Sign in",
@@ -165,7 +186,16 @@
     },
     "pendingNote": "The office is checking your application. Class materials open once it's approved.",
     "signOut": "Sign out",
-    "unavailable": "We couldn't load your account. Please try again in a moment."
+    "unavailable": "We couldn't load your account. Please try again in a moment.",
+    "manage": "Website content",
+    "manageSections": {
+      "notices": "Manage notices",
+      "events": "Manage events",
+      "teachers": "Manage teachers",
+      "staff": "Manage staff",
+      "inbox": "Inbox",
+      "contact": "Edit office details"
+    }
   },
   "Toast": {
     "region": "Notifications",
@@ -188,5 +218,434 @@
       "butterfly": "Common Mormon",
       "spider": "Giant wood spider"
     }
+  },
+  "Share": {
+    "share": "Share",
+    "copied": "Link copied",
+    "failed": "The link couldn't be copied. Copy it from the address bar."
+  },
+  "Notices": {
+    "title": "Notices",
+    "notice": "Notice",
+    "intro": "Official notices from the department. Notices move to the archive after their deadline.",
+    "viewsLabel": "Current or archived notices",
+    "views": {
+      "current": "Current",
+      "archive": "Archive"
+    },
+    "filters": {
+      "q": "Search notices",
+      "category": "Category",
+      "allCategories": "All categories",
+      "from": "Published from",
+      "to": "Published until",
+      "sort": "Order",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "apply": "Show notices",
+      "clear": "Clear filters",
+      "more": "More filters"
+    },
+    "categories": {
+      "general": "General",
+      "academic": "Academic",
+      "exam": "Exam",
+      "admission": "Admission",
+      "event": "Event"
+    },
+    "writtenIn": {
+      "bn": "In Bangla",
+      "en": "In English"
+    },
+    "urgent": "Urgent",
+    "pinned": "Pinned",
+    "new": "New",
+    "updated": "Updated",
+    "results": "Notices found",
+    "publishedOn": "Published {date}",
+    "deadlineOn": "Deadline {date}",
+    "issuedBy": "Issued by",
+    "published": "Published",
+    "effective": "Takes effect",
+    "deadline": "Deadline",
+    "revised": "Last revised",
+    "archivedNote": "This notice is in the archive and may no longer apply.",
+    "corrections": "Correction history",
+    "correctionsIntro": "This notice has changed since it was first published. Earlier versions stay here.",
+    "correctionNoNote": "Withdrawn, changed and published again.",
+    "showPrevious": "Show the version before this change",
+    "emptyTitle": "No notices here yet",
+    "emptyBody": "New notices appear here once the department publishes them.",
+    "noMatchTitle": "No notices match",
+    "noMatchBody": "Try fewer words or clear the filters.",
+    "unavailableTitle": "Notices can't be loaded right now",
+    "unavailableBody": "Please try again in a few minutes."
+  },
+  "Pager": {
+    "label": "Pages",
+    "first": "Back to the first page",
+    "next": "Next page"
+  },
+  "Events": {
+    "title": "Events",
+    "event": "Event",
+    "intro": "Seminars, field visits and exhibitions of the department.",
+    "viewsLabel": "Upcoming or past events",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "kinds": {
+      "seminar": "Seminar",
+      "field_visit": "Field visit",
+      "exhibition": "Exhibition",
+      "other": "Event"
+    },
+    "writtenIn": {
+      "bn": "In Bangla",
+      "en": "In English"
+    },
+    "cancelled": "Cancelled",
+    "cancelledNote": "This event has been cancelled.",
+    "pastNote": "This event has ended.",
+    "date": "Date",
+    "time": "Time",
+    "place": "Place",
+    "revised": "Last revised",
+    "addToCalendar": "Add to calendar",
+    "emptyTitle": "No upcoming events",
+    "emptyBody": "New events appear here once the department publishes them.",
+    "pastEmptyTitle": "No past events yet",
+    "pastEmptyBody": "Events move here after they end.",
+    "unavailableTitle": "Events can't be loaded right now",
+    "unavailableBody": "Please try again in a few minutes."
+  },
+  "AdminContent": {
+    "all": "All",
+    "statusLabel": "Filter by status",
+    "statuses": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "columns": {
+      "title": "Title",
+      "status": "Status",
+      "updated": "Last saved"
+    },
+    "unavailableTitle": "This can't be loaded right now",
+    "unavailableBody": "Please try again in a few minutes.",
+    "formLabel": "Content",
+    "viewPublic": "View on the website",
+    "lockedNote": "Archived content can't be edited. Move it back to draft first.",
+    "problems": {
+      "invalid": "Please check the marked fields.",
+      "conflict": "Someone else changed this. Copy your text, reload the page and try again.",
+      "signedOut": "You're signed out or no longer an admin. Copy your text, then sign in again.",
+      "unavailable": "Your changes couldn't be saved. Please try again."
+    },
+    "confirm": {
+      "published": {
+        "title": "Publish on the website?",
+        "body": "Everyone can read it straight away."
+      },
+      "archived": {
+        "title": "Move to the archive?",
+        "body": "Visitors can still find it in the archive, but not in the current list."
+      },
+      "draft": {
+        "title": "Withdraw from the website?",
+        "body": "Visitors can no longer read it. It becomes a draft that you can edit and publish again."
+      }
+    },
+    "done": {
+      "saved": "Saved",
+      "in_review": "Sent to review",
+      "published": "Published",
+      "archived": "Archived",
+      "draft": "Moved to draft"
+    },
+    "actions": {
+      "save": "Save",
+      "in_review": "Send to review",
+      "published": "Publish",
+      "archived": "Archive",
+      "draft": "Withdraw",
+      "backToDraft": "Back to draft",
+      "saveChanges": "Save changes"
+    },
+    "cancel": "Cancel"
+  },
+  "AdminNotices": {
+    "title": "Manage notices",
+    "write": "Write a notice",
+    "edit": "Edit notice",
+    "category": "Category",
+    "emptyTitle": "No notices here",
+    "emptyBody": "Write a notice to get started. Nobody else sees it until you publish it.",
+    "fields": {
+      "title": "Title",
+      "body": "Text",
+      "bodyHint": "Leave an empty line between paragraphs.",
+      "language": "Language of the notice",
+      "category": "Category",
+      "effectiveOn": "Takes effect on (optional)",
+      "deadline": "Deadline (optional)",
+      "deadlineHint": "The notice moves to the archive after this day.",
+      "issuedBy": "Issued by",
+      "issuedByHint": "The person or office responsible, such as the head of the department.",
+      "urgent": "Mark as urgent",
+      "pinned": "Keep at the top of the list",
+      "correctionNote": "What changed?",
+      "correctionNoteHint": "Needed when you change the text, dates or issuer. Visitors can read this note and the earlier version."
+    },
+    "errors": {
+      "title": "Enter a title.",
+      "body": "Enter the text of the notice.",
+      "issuedBy": "Enter who issues the notice.",
+      "deadline": "Choose a deadline on or after the day it takes effect.",
+      "correctionNote": "Say briefly what you changed."
+    }
+  },
+  "AdminEvents": {
+    "title": "Manage events",
+    "write": "Add an event",
+    "edit": "Edit event",
+    "date": "Date",
+    "emptyTitle": "No events here",
+    "emptyBody": "Add an event to get started. Nobody else sees it until you publish it.",
+    "fields": {
+      "title": "Title",
+      "kind": "Type of event",
+      "language": "Language of the event",
+      "startsOn": "Date",
+      "startTime": "Start time (optional)",
+      "endsOn": "Last day (optional)",
+      "endsOnHint": "Only for events of more than one day.",
+      "endTime": "End time (optional)",
+      "place": "Place",
+      "placeHint": "The room, or the meeting point for a field visit.",
+      "body": "Description",
+      "bodyHint": "Leave an empty line between paragraphs.",
+      "cancelled": "This event is cancelled"
+    },
+    "errors": {
+      "title": "Enter a title.",
+      "body": "Enter a description.",
+      "place": "Enter the place.",
+      "startsOn": "Choose the date.",
+      "startTime": "Enter a start time, or clear the end time.",
+      "endsOn": "Choose a last day on or after the first day.",
+      "endTime": "Enter an end time after the start time."
+    }
+  },
+  "People": {
+    "tabsLabel": "Teachers or staff",
+    "teachers": {
+      "title": "Teachers",
+      "intro": "The teachers of the department, what they teach and what they study.",
+      "emptyTitle": "No profiles yet",
+      "emptyBody": "Teacher profiles appear here once the department publishes them."
+    },
+    "staff": {
+      "title": "Staff",
+      "intro": "Who can help you in the department, and where to find them.",
+      "emptyTitle": "No entries yet",
+      "emptyBody": "Staff appear here once the department publishes their entries."
+    },
+    "searchLabel": "Name or research interest",
+    "search": "Search",
+    "clear": "Clear search",
+    "noMatchTitle": "No matching teachers",
+    "noMatchBody": "Try part of a name, or a shorter word.",
+    "unavailableTitle": "This can't be loaded right now",
+    "unavailableBody": "Please try again in a few minutes.",
+    "about": "About",
+    "interests": "Research interests",
+    "courses": "Courses",
+    "education": "Education",
+    "publications": "Publications",
+    "contact": "Contact",
+    "saveContact": "Save contact",
+    "help": "Ask for help with",
+    "place": "Where",
+    "hours": "When",
+    "email": "Email",
+    "phone": "Office phone"
+  },
+  "AdminPeople": {
+    "teachers": {
+      "title": "Manage teachers",
+      "write": "Add a teacher",
+      "edit": "Edit teacher"
+    },
+    "staff": {
+      "title": "Manage staff",
+      "write": "Add a staff member",
+      "edit": "Edit staff member"
+    },
+    "emptyTitle": "Nobody here",
+    "emptyBody": "Add a person to get started. Nobody else sees the entry until you publish it.",
+    "otherDesignation": "Other (write it as the extra role)",
+    "groups": {
+      "about": "About the teacher",
+      "aboutNote": "Write in at least one language. If one is empty, visitors see the other.",
+      "work": "Teaching and research",
+      "workNote": "These look the same on the Bangla and English pages.",
+      "contact": "Public contact",
+      "contactNote": "Everyone can see this. Enter only what the person agreed to show.",
+      "publishing": "Publishing"
+    },
+    "fields": {
+      "name": "Name",
+      "designation": "Designation",
+      "role": "Extra role, optional",
+      "roleHint": "Such as Head of Department.",
+      "bio": "Short biography",
+      "bioHint": "80 to 150 words. Leave an empty line between paragraphs.",
+      "interests": "Research interests",
+      "interestsHint": "Up to 6, with commas between them.",
+      "courses": "Courses (optional)",
+      "coursesHint": "One per line, with the course code first.",
+      "education": "Education (optional)",
+      "educationHint": "One per line: degree, subject, institution, year.",
+      "publications": "Publications (optional)",
+      "publicationsHint": "One per line. A DOI becomes a link.",
+      "scholarUrl": "Google Scholar link (optional)",
+      "orcidUrl": "ORCID link (optional)",
+      "researchGateUrl": "ResearchGate link (optional)",
+      "post": "Post",
+      "responsibility": "Main responsibility",
+      "responsibilityHint": "One line, such as: practical equipment and slides.",
+      "help": "What students can ask for",
+      "helpHint": "Such as borrowing equipment or collecting forms.",
+      "place": "Room",
+      "hours": "Hours",
+      "email": "Professional email (optional)",
+      "phone": "Office phone (optional)",
+      "phoneHint": "The department line only. Mobile numbers are not published.",
+      "position": "Place in the list (optional)",
+      "positionHint": "Smaller numbers come first.",
+      "featured": "Show on the home page (the first 4 chosen teachers)",
+      "approved": "This person has approved this entry for the website"
+    },
+    "errors": {
+      "name": "Enter the name in this language.",
+      "role": "Use a shorter text.",
+      "bio": "Write a biography in at least one language.",
+      "interests": "Use up to 6 interests of 60 letters or fewer.",
+      "courses": "Use up to 20 lines of 200 letters or fewer.",
+      "education": "Use up to 10 lines of 300 letters or fewer.",
+      "publications": "Use up to 40 lines of 600 letters or fewer.",
+      "scholarUrl": "Enter a link that starts with https://scholar.google.com",
+      "orcidUrl": "Enter a link that starts with https://orcid.org",
+      "researchGateUrl": "Enter a link that starts with https://www.researchgate.net",
+      "post": "Enter the post in at least one language.",
+      "responsibility": "Enter this in at least one language.",
+      "help": "Enter this in at least one language.",
+      "place": "Use a shorter text.",
+      "hours": "Use a shorter text.",
+      "email": "Enter a full email address.",
+      "phone": "Enter an office number. Mobile numbers are not published.",
+      "position": "Enter a number from 1 to 999.",
+      "approved": "The person must approve the entry before it is published."
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "intro": "Ask the department office a question. We answer by email.",
+    "office": "Department office",
+    "directions": "How to find us",
+    "openMap": "Open the map",
+    "messageTitle": "Send a message",
+    "form": {
+      "name": "Your name",
+      "email": "Your email",
+      "emailHint": "We send the answer here.",
+      "subject": "Subject",
+      "message": "Message",
+      "privacy": "We use these details only to answer you. We delete the message {days} days after we finish with it.",
+      "send": "Send message",
+      "sentTitle": "Message sent",
+      "sentReference": "Your reference number:",
+      "sentBody": "Write this number down. Mention it if you contact the office again about the same question.",
+      "another": "Send another message",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter a full email address, such as name@example.com.",
+        "subject": "Enter a subject.",
+        "message": "Write your message."
+      },
+      "problems": {
+        "invalid": "Please check the marked fields.",
+        "tooMany": "Too many messages were sent from this network. Your text is still here. Please try again in 10 minutes.",
+        "unavailable": "Your message couldn't be sent. Your text is still here. Please try again."
+      }
+    }
+  },
+  "AdminContact": {
+    "inboxTitle": "Inbox",
+    "statuses": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "empty": {
+      "open": "No open messages",
+      "closed": "No closed messages"
+    },
+    "emptyBody": "Messages from the Contact page appear here.",
+    "noMatchTitle": "No matching messages",
+    "noMatchBody": "Try part of the reference number, name, email or subject.",
+    "searchLabel": "Reference number, name, email or subject",
+    "search": "Search",
+    "enquiry": "Message",
+    "subject": "Subject",
+    "from": "From",
+    "email": "Email",
+    "reference": "Reference number",
+    "received": "Received",
+    "reply": "Reply by email",
+    "handling": "How it was handled",
+    "assignee": "Who answers",
+    "nobody": "Nobody yet",
+    "formerAdmin": "Former admin",
+    "response": "Answer given",
+    "responseHint": "A record for the office. This text is not sent: use “Reply by email” first.",
+    "close": "Mark as closed",
+    "reopen": "Open again",
+    "closedDone": "Closed",
+    "reopenedDone": "Opened again",
+    "deleteNote": "This message will be deleted on {date}.",
+    "officeTitle": "Office details",
+    "officeNote": "Enter only what the office has confirmed. Saving puts it on the Contact page in about a minute. Empty fields are not shown.",
+    "saveOffice": "Save and show on the website",
+    "fields": {
+      "address": "Address",
+      "directions": "How to find the office",
+      "directionsHint": "In words, from the college gate. It also helps people who can't use a map.",
+      "hours": "Office hours",
+      "email": "Office email",
+      "phone": "Office phone",
+      "phoneHint": "The department line only. Mobile numbers are not published.",
+      "mapUrl": "Map link",
+      "mapUrlHint": "Google Maps or OpenStreetMap."
+    },
+    "errors": {
+      "address": "Use a shorter text.",
+      "directions": "Use a shorter text.",
+      "hours": "Use a shorter text.",
+      "email": "Enter a full email address.",
+      "phone": "Enter an office number. Mobile numbers are not published.",
+      "mapUrl": "Enter a https link from Google Maps or OpenStreetMap.",
+      "assignee": "Choose an active admin.",
+      "response": "Use a shorter text."
+    }
+  },
+  "FieldLabel": {
+    "photo": "Photo"
+  },
+  "Upcoming": {
+    "body": "This page isn't ready yet. It opens once the department has checked its content.",
+    "meanwhile": "Pages you can use now"
   }
 }

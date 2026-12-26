@@ -4,3 +4,7 @@ export * from "./pagination";
 export * from "./health";
 export * from "./content";
 export * from "./account";
+export * from "./contact";
+export * from "./event";
+export * from "./notice";
+export * from "./person";

@@ -13,8 +13,11 @@ import {
 } from "@ngc/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Image from "next/image";
 import { notFound } from "next/navigation";
+import butterfly from "@/assets/animals/butterfly.webp";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { FieldLabel } from "@/components/field-label";
 import { Toasts } from "@/components/toasts";
 import { getMe } from "@/lib/session";
 import { FeedbackDemo, TableDemo } from "./demos";
@@ -24,16 +27,15 @@ type Props = { params: Promise<{ locale: string }> };
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const swatches = [
-  ["Forest 900", "#0E3A2D", "Hero panels, footer, headings"],
-  ["Forest 700", "#124737", "Primary buttons, links"],
-  ["Moss 500", "#2F7A5C", "Hover states, tags, charts"],
-  ["Mint 100", "#E4F1EA", "Selected rows, callouts"],
-  ["Ivory", "#FAF8F1", "Page background"],
-  ["Paper", "#FFFFFF", "Cards, dialogs, tables"],
-  ["Ink", "#162C30", "Body text and icons"],
-  ["Slate", "#5B6B66", "Captions, meta"],
-  ["Amber", "#E4AD45", "Highlights, focus ring"],
-  ["Clay", "#B4432B", "Urgent, errors"],
+  ["Deep Forest", "#16382B", "Headings, buttons, links, footer"],
+  ["Scientific Navy", "#14283F", "Research sections, focus ring"],
+  ["Natural Ivory", "#F6F6EC", "Second background, text on dark"],
+  ["Muted Sage", "#A9BBA0", "Quiet text on dark"],
+  ["Earth Brown", "#7A4E2D", "Field labels, pinned items"],
+  ["White", "#FFFFFF", "Main background"],
+  ["Ink", "#1B2420", "Body text"],
+  ["Soft Ink", "#4C5A52", "Captions"],
+  ["Error", "#9B2C1F", "Urgent notices, errors"],
   ["Night", "#0F1A17", "Dark theme background"],
 ] as const;
 
@@ -62,7 +64,7 @@ export default async function StyleguidePage({ params }: Props) {
 
       <section aria-labelledby="colours">
         <h2 id="colours">{t("colours")}</h2>
-        <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-6">
+        <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-5">
           {swatches.map(([name, hex, use]) => (
             <li key={name} className="overflow-hidden rounded-card border border-border bg-surface">
               <div className="h-20" style={{ backgroundColor: hex }} />
@@ -78,25 +80,38 @@ export default async function StyleguidePage({ params }: Props) {
 
       <section aria-labelledby="type" className="space-y-4">
         <h2 id="type">{t("type")}</h2>
-        <p className="font-display text-[2.25rem] leading-[1.1] text-heading lg:text-[3.5rem]">
-          Display · প্রাণিবিদ্যা
-        </p>
-        <p className="font-display text-[1.875rem] text-heading lg:text-[2.5rem]">
-          H1 · Heading one
-        </p>
-        <p className="font-display text-[1.5rem] text-heading lg:text-[1.875rem]">
-          H2 · Heading two
-        </p>
-        <p className="text-[1.1875rem] font-semibold text-heading lg:text-[1.375rem]">
-          H3 · Card title
-        </p>
-        <p className="max-w-[70ch]">
-          Body · Explore animal life, from the structures we study in the laboratory to the wildlife
-          we observe across Bangladesh.
-        </p>
-        <p className="max-w-[70ch]" lang="bn">
-          বডি · পরীক্ষাগারে অধ্যয়ন করা গঠন থেকে শুরু করে সারা বাংলাদেশে পর্যবেক্ষণ করা বন্যপ্রাণী পর্যন্ত।
-        </p>
+        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+          <div lang="en" className="space-y-4">
+            <p className="font-display text-[2.375rem] leading-[1.08] text-heading lg:text-[3.75rem]">
+              Study the animal life of Bangladesh
+            </p>
+            <p className="font-display text-[1.75rem] leading-tight text-heading lg:text-[2.5rem]">
+              The people who will teach you
+            </p>
+            <p className="font-display text-[1.375rem] text-heading lg:text-[1.625rem]">
+              From the microscope to the riverbank
+            </p>
+            <p>
+              Students prepare slides, study specimens and record what they see in the field. The
+              Ganges river dolphin, <i lang="la">Platanista gangetica</i>, lives in our rivers.
+            </p>
+          </div>
+          <div lang="bn" className="space-y-4">
+            <p className="font-display text-[2.1875rem] leading-[1.3] text-heading lg:text-[3.4375rem]">
+              বাংলাদেশের প্রাণিজগৎ নিয়ে পড়ুন
+            </p>
+            <p className="font-display text-[1.75rem] leading-snug text-heading lg:text-[2.5rem]">
+              যাঁরা আপনাকে পড়াবেন
+            </p>
+            <p className="font-display text-[1.375rem] text-heading lg:text-[1.625rem]">
+              অণুবীক্ষণ যন্ত্র থেকে নদীর পাড়ে
+            </p>
+            <p className="leading-[1.75]">
+              শিক্ষার্থীরা স্লাইড তৈরি করে, নমুনা পর্যবেক্ষণ করে এবং মাঠে যা দেখে তা লিখে রাখে। শুশুক,{" "}
+              <i lang="la">Platanista gangetica</i>, আমাদের নদীতে বাস করে।
+            </p>
+          </div>
+        </div>
         <p className="text-sm text-muted-foreground">Small · Captions, meta, table cells</p>
       </section>
 
@@ -109,11 +124,36 @@ export default async function StyleguidePage({ params }: Props) {
           <Button variant="destructive">Delete</Button>
           <Button disabled>Disabled</Button>
         </div>
+        <div className="flex flex-wrap items-center gap-3 bg-hero-panel p-6">
+          <Button variant="onDarkPrimary">Explore the department</Button>
+          <Button variant="onDark">Meet our faculty</Button>
+        </div>
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm">Small</Button>
-          <Button size="md">Medium (44px)</Button>
+          <Button size="md">Medium (48px)</Button>
           <Button size="lg">Large</Button>
         </div>
+      </section>
+
+      <section aria-labelledby="field-label">
+        <h2 id="field-label">{t("fieldLabel")}</h2>
+        <p className="mt-3 max-w-[38rem] text-muted-foreground">{t("fieldLabelIntro")}</p>
+        <figure className="mt-6 grid gap-4 md:grid-cols-[3fr_2fr] md:items-end">
+          <Image
+            src={butterfly}
+            alt={t("fieldLabelAlt")}
+            className="w-full"
+            sizes="(min-width: 768px) 60vw, 100vw"
+          />
+          <FieldLabel
+            bangla="কালিম প্রজাপতি"
+            english="Common Mormon"
+            scientific="Papilio polytes"
+            place="Sundarbans National Park"
+            date="May 2025"
+            photographer="Tisha Mukherjee (CC BY-SA 4.0)"
+          />
+        </figure>
       </section>
 
       <section aria-labelledby="forms" className="space-y-6">

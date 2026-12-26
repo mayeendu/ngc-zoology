@@ -14,7 +14,7 @@ export function EmptyState({ icon, title, description, action }: EmptyStateProps
       {icon && (
         <div
           aria-hidden
-          className="flex size-12 items-center justify-center rounded-full bg-soft text-soft-foreground [&_svg]:size-6"
+          className="flex size-12 items-center justify-center rounded-control bg-soft text-soft-foreground [&_svg]:size-6"
         >
           {icon}
         </div>

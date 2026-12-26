@@ -5,45 +5,48 @@
  */
 
 :root {
-  /* Palette */
-  --palette-forest-900: #0e3a2d;
-  --palette-forest-700: #124737;
-  --palette-moss-500: #2f7a5c;
-  --palette-mint-100: #e4f1ea;
-  --palette-ivory: #faf8f1;
-  --palette-paper: #ffffff;
-  --palette-ink: #162c30;
-  --palette-slate: #5b6b66;
-  --palette-amber: #e4ad45;
-  --palette-clay: #b4432b;
+  /* Palette. See docs/website-plan/design-brief.md. */
+  --palette-forest: #16382b;
+  --palette-navy: #14283f;
+  --palette-ivory: #f6f6ec;
+  --palette-sage: #a9bba0;
+  --palette-earth: #7a4e2d;
+  --palette-white: #ffffff;
+  --palette-ink: #1b2420;
+  --palette-ink-soft: #4c5a52;
+  --palette-error: #9b2c1f;
   --palette-night: #0f1a17;
 
   /* Semantic: light theme (default) */
-  --background: var(--palette-ivory);
-  --surface: var(--palette-paper);
+  --background: var(--palette-white);
+  --surface: var(--palette-ivory);
   --foreground: var(--palette-ink);
-  --muted-foreground: var(--palette-slate);
-  --heading: var(--palette-forest-900);
-  --primary: var(--palette-forest-700);
+  --muted-foreground: var(--palette-ink-soft);
+  --heading: var(--palette-forest);
+  --primary: var(--palette-forest);
   --primary-foreground: var(--palette-ivory);
-  --primary-hover: var(--palette-moss-500);
-  --accent: var(--palette-amber);
-  --accent-foreground: var(--palette-ink);
-  --soft: var(--palette-mint-100);
-  --soft-foreground: var(--palette-forest-900);
-  --danger: var(--palette-clay);
-  --danger-foreground: var(--palette-paper);
-  --link: var(--palette-forest-700);
-  --border: #d9ded6;
-  --focus-ring: var(--palette-amber);
-  --hero-panel: var(--palette-forest-900);
+  --primary-hover: #28513f;
+  --accent: var(--palette-earth);
+  --accent-foreground: var(--palette-ivory);
+  --soft: #e6ecdf;
+  --soft-foreground: var(--palette-forest);
+  --danger: var(--palette-error);
+  --danger-foreground: var(--palette-white);
+  --link: var(--palette-forest);
+  --border: #d3dacc;
+  --focus-ring: var(--palette-navy);
+  /* Dark panels look the same in both themes, except for a deeper forest at night. */
+  --hero-panel: var(--palette-forest);
   --hero-panel-foreground: var(--palette-ivory);
+  --hero-panel-muted: var(--palette-sage);
+  --research-panel: var(--palette-navy);
+  --research-panel-foreground: var(--palette-ivory);
   --image-brightness: 1;
 
   /* Shape and elevation */
-  --control-radius: 8px;
-  --card-radius: 16px;
-  --raised-shadow: 0 8px 24px -12px rgb(14 58 45 / 0.25);
+  --control-radius: 4px;
+  --card-radius: 8px;
+  --raised-shadow: 0 8px 24px -12px rgb(22 56 43 / 0.25);
 
   /* Motion durations (spec: motion rules) */
   --duration-press: 120ms;
@@ -57,19 +60,21 @@
   --background: var(--palette-night);
   --surface: #16241f;
   --foreground: var(--palette-ivory);
-  --muted-foreground: #a9b8b2;
-  --heading: #e9f2ec;
-  --primary: #7cc5a0;
+  --muted-foreground: var(--palette-sage);
+  --heading: var(--palette-ivory);
+  --primary: var(--palette-sage);
   --primary-foreground: var(--palette-night);
-  --primary-hover: #9bd6b7;
-  --soft: #1d3029;
-  --soft-foreground: #d7ebe0;
+  --primary-hover: #c3d1bc;
+  /* Earth brown is too dark to read here. */
+  --accent: #c9986f;
+  --accent-foreground: var(--palette-night);
+  --soft: #22332c;
+  --soft-foreground: #d7e2d1;
   --danger: #e07a62;
   --danger-foreground: var(--palette-night);
-  --link: #8fd1ae;
-  --border: #2a3d36;
-  --hero-panel: #0b2a20;
-  --hero-panel-foreground: var(--palette-ivory);
+  --link: var(--palette-sage);
+  --border: #2f423a;
+  --focus-ring: var(--palette-ivory);
   --image-brightness: 0.88;
 
   color-scheme: dark;

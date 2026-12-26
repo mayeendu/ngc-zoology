@@ -10,18 +10,21 @@
 /* From this width the full navigation and the side-by-side banner fit. */
 @custom-variant wide (@media (min-width: 1240px));
 
-/*
- * Font families. The Latin fonts come first: they have no Bangla letters, so Bangla text
- * uses Noto Bengali, and English words and digits do not download Noto's extra Latin files.
- */
+/* Font families. The Latin files come first, so English words and digits use them on Bangla pages. */
 html {
-  --font-sans-family: var(--font-inter);
-  --font-display-family: var(--font-fraunces);
+  --font-sans-family: var(--font-hind-latin), var(--font-hind-bangla);
+  --font-display-family: var(--font-tiro-latin), var(--font-tiro-bangla);
 }
 
-html:lang(bn) {
-  --font-sans-family: var(--font-inter), var(--font-noto-sans-bengali);
-  --font-display-family: var(--font-fraunces), var(--font-noto-serif-bengali);
+/* The italic has its own file, used only for scientific names. */
+[lang="la"] {
+  --font-display-family: var(--font-tiro-italic);
+  font-family: var(--font-tiro-italic), Georgia, serif;
+}
+
+/* Links to a part of the page stop below the header, which stays at the top. */
+html {
+  scroll-padding-top: 5rem;
 }
 
 /* Keep the page still while a modal dialog, such as the mobile menu, is open. */
@@ -46,6 +49,6 @@ html:has(dialog:modal) {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23faf8f1' stroke-opacity='.2'%3E%3Cpath d='M0 0a28 28 0 0 0 56 0M-28 28a28 28 0 0 0 56 0a28 28 0 0 0 56 0'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23f6f6ec' stroke-opacity='.2'%3E%3Cpath d='M0 0a28 28 0 0 0 56 0M-28 28a28 28 0 0 0 56 0a28 28 0 0 0 56 0'/%3E%3C/svg%3E");
   mask-image: linear-gradient(to left, #000, transparent 60%);
 }

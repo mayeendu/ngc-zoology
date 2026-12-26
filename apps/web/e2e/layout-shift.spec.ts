@@ -13,8 +13,8 @@ for (const path of ["/bn", "/bn/sign-in", "/en"]) {
         const deviceFont = `
           @font-face { font-family: "Device Bangla"; src: local("Nirmala UI"), local("Noto Sans Bengali"); size-adjust: ${size}%; }
           html:lang(bn) {
-            --font-sans-family: var(--font-inter), var(--font-noto-sans-bengali), "Device Bangla";
-            --font-display-family: var(--font-fraunces), var(--font-noto-serif-bengali), "Device Bangla";
+            --font-sans-family: var(--font-hind-latin), var(--font-hind-bangla), "Device Bangla";
+            --font-display-family: var(--font-tiro-latin), var(--font-tiro-bangla), "Device Bangla";
           }`;
         await route.fulfill({ response, body: (await response.text()) + deviceFont });
       });

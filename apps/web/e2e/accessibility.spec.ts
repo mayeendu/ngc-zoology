@@ -4,6 +4,16 @@ import { expect, test, type Page } from "@playwright/test";
 const paths = [
   "",
   "/photo-credits",
+  "/notices",
+  "/notices?view=archive&q=exam",
+  "/events",
+  "/events?view=past",
+  "/teachers",
+  "/teachers?q=fish",
+  "/staff",
+  "/contact",
+  "/about",
+  "/academics/routine",
   "/sign-in",
   "/forgot-password",
   "/reset-password",
@@ -49,6 +59,21 @@ for (const colorScheme of ["light", "dark"] as const) {
       await page.getByRole("button", { name: "Open menu" }).click();
       await expect(page.getByRole("dialog", { name: "Menu" })).toBeVisible();
       await expectNoViolations(page);
+    });
+
+    test("open news list in the header", async ({ page }, { project }) => {
+      test.skip(project.name !== "desktop", "Phones show these links in the menu");
+      await page.goto("/en");
+      const menu = page.getByRole("navigation", { name: "Main navigation" });
+      const button = menu.getByRole("button", { name: "News & Events" });
+      const link = menu.getByRole("link", { name: "Exam notices" });
+      await expect(link).toBeHidden();
+      await button.press("Enter");
+      await expect(link).toBeVisible();
+      await expectNoViolations(page);
+      await page.keyboard.press("Escape");
+      await expect(link).toBeHidden();
+      await expect(button).toBeFocused();
     });
 
     test("open confirmation dialog", async ({ page }) => {
